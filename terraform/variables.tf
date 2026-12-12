@@ -16,5 +16,8 @@ variable "tags" {
   default = {
     environment = "demo"
     managed_by  = "terraform"
+    project     = "azure-cicd-demo"
   }
 }
+
+
