@@ -1,14 +1,22 @@
+module "resource_group" {
+  source = "./modules/resource-group"
+
+  name     = "${var.prefix}-rg"
+  location = var.location
+  tags     = var.tags
+}
+
 resource "azurerm_container_app_environment" "demo" {
   name                = "cicd-demo-env"
-  location            = azurerm_resource_group.this.location
-  resource_group_name = azurerm_resource_group.this.name
+  location            = var.location
+  resource_group_name = module.resource_group.name
   tags                = var.tags
 }
 
 resource "azurerm_container_app" "demo" {
   name                         = "cicd-demo-app"
   container_app_environment_id = azurerm_container_app_environment.demo.id
-  resource_group_name          = azurerm_resource_group.this.name
+  resource_group_name          = module.resource_group.name
   revision_mode                = "Single"
   tags                         = var.tags
 
