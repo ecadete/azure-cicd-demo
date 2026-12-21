@@ -7,7 +7,7 @@ terraform {
       version = "~> 4.0"
     }
   }
-}
+
   backend "azurerm" {
     resource_group_name  = "cicd-identity-rg"
     storage_account_name = "tfstateecadete01"
@@ -16,7 +16,9 @@ terraform {
     use_oidc             = true
     use_azuread_auth     = true
   }
+}
 
 provider "azurerm" {
   features {}
 }
+
