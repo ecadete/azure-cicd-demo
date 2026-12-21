@@ -1,11 +1,11 @@
 from flask import Flask, jsonify
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="../static", static_url_path="/static")
 
 
 @app.get("/")
 def index():
-    return jsonify(message="Hello from the CI/CD demo", status="ok")
+    return app.send_static_file("index.html")
 
 
 @app.get("/health")
