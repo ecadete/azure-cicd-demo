@@ -1,14 +1,14 @@
 from app.app import app
 
 
-def test_index_returns_ok():
+def test_index():
     client = app.test_client()
     response = client.get("/")
     assert response.status_code == 200
-    assert response.get_json()["status"] == "ok"
+    assert b"Graduation Countdown" in response.data
 
 
-def test_health_endpoint():
+def test_health():
     client = app.test_client()
     response = client.get("/health")
     assert response.status_code == 200
